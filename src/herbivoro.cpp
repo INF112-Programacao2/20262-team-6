@@ -17,29 +17,27 @@ int Herbivoro:: get_tipo() const{
 }
 
 
+// O herbivoro esta sempre no centro (1,1) e get_position() devolve a posicao REAL.
 bool Herbivoro::reproduzirHerbivoro(Grid *grid){
+    if (get_energia() < 60)
+        return false;
 
- if (get_energia() >= 60) {
-        // Procura um espaço vazio na vizinhança para o filho nascer
-        bool encontrou_lugar = false;
-        for(int i = 0; i <= 2; i++){
-            for(int j = 0; j <= 2; j++){
-            
-                if (grid->get_celula(i, j) == nullptr) {
+    // procura uma casa vazia na vizinhanca para o filho nascer
+    for (int i = 0; i <= 2; i++) {
+        for (int j = 0; j <= 2; j++) {
 
-                    _quer_reproduzir = true;
-                    // converte da cópia para o grid real
-                    int filho_x = get_position().get_x() + (i - 1);
-                    int filho_y = get_position().get_y() + (j - 1);
-                    
-                    // Perde metade da energia
-                    set_energia(get_energia() / 2);
-                    set_qtd_filhos(get_qtd_filhos()+1);
+            if (grid->get_celula(i, j) == nullptr) {
+                int filho_x = get_position().get_x() + (i - 1);
+                int filho_y = get_position().get_y() + (j - 1);
 
-                    encontrou_lugar = true;
+                // o controlador le isso e cria o filho no grid real
+                _quer_reproduzir = true;
+                _posi_filho = Posicao(filho_x, filho_y);
 
-                    return true;
-                }
+                // perde metade da energia
+                set_energia(get_energia() / 2);
+                set_qtd_filhos(get_qtd_filhos() + 1);
+                return true;
             }
         }
     }
@@ -47,56 +45,45 @@ bool Herbivoro::reproduzirHerbivoro(Grid *grid){
 }
 
 bool Herbivoro::alimentar(Grid *grid){
+    for (int i = 0; i <= 2; i++) {
+        for (int j = 0; j <= 2; j++) {
 
-    for(int i = 0; i<= 2 ; i++){
-        for(int j = 0; j <= 2; j++){
+            Celula* vizinha = grid->get_celula(i, j);
+            if (vizinha != nullptr && vizinha->get_tipo() == 1) { // achou uma planta
+                // come a planta (ganha energia)
+                set_energia(get_energia() + 20);
+                _qtd_celulas_comidas++;
 
-             Celula* celula_vizinha = grid->get_celula(i, j);
-             if (celula_vizinha != nullptr && celula_vizinha->get_tipo() == 1) { // verifica se esta ocupada e se é uma planta
-                    // Come a planta (ganha energia)
-                    set_energia(get_energia() + 20);
-                      _qtd_celulas_comidas++;
+                int destino_x = get_position().get_x() + (i - 1);
+                int destino_y = get_position().get_y() + (j - 1);
 
-                    // converte coordenada do subgrid (0..2) para o grid real
-                    int destino_x = get_position().get_x() + (i - 1);
-                    int destino_y = get_position().get_y() + (j - 1);
-
-                   // _posi_destino = Posicao(destino_x, destino_y);
-                    return true;
-
-             }
+                // o controlador ve que a posicao mudou, apaga a planta e move o herbivoro
+                set_position(destino_x, destino_y);
+                return true;
+            }
         }
-    }    
+    }
     return false;
 }
 
 bool Herbivoro::andar(Grid *grid){
-/*  if (!comeu) {
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                if (i == 0 && j == 0) continue;
+    for (int i = 0; i <= 2; i++) {
+        for (int j = 0; j <= 2; j++) {
+            if (i == 1 && j == 1) continue; // ele mesmo
 
-                int vizinho_x = atual_x + i;
-                int vizinho_y = atual_y + j;
+            if (grid->get_celula(i, j) == nullptr) { // casa vazia
+                int destino_x = get_position().get_x() + (i - 1);
+                int destino_y = get_position().get_y() + (j - 1);
 
-                if (vizinho_x >= 0 && vizinho_x < grid->get_largura() && 
-                    vizinho_y >= 0 && vizinho_y < grid->get_altura()) {
-                    
-                    // Se a célula estiver vazia
-                    if (grid->get_celula(vizinho_x, vizinho_y) == nullptr) {
-                        set_position(vizinho_x, vizinho_y);
-                        set_energia(get_energia() - 2); // anda e gasta energia
-                       
-                    }
-                }
+                // o controlador ve que a posicao mudou e move o herbivoro
+                set_position(destino_x, destino_y);
+                set_energia(get_energia() - 2); // andar gasta 2 de energia
+                return true;
             }
         }
     }
-*/
-
+    return false;
 }
-
-
 
 void Herbivoro::atualizar(Grid *grid) {
     
@@ -113,17 +100,13 @@ void Herbivoro::atualizar(Grid *grid) {
 
     // a prioridade  é reproduzir, depois comer, e por ultimo andar 
     //ele executa apenas 1 ação por turno.
-    
-        
-    reproduziu = reproduzirHerbivoro(grid);
-
     //se não se reproduziu, tenta comer, e se comer ganha 20 de energia
-    if(!reproduziu)
-    alimentou =  alimentar(grid);
+    // se n comeu, tenta se locomover e gasta 2 de energia   
 
-    // se n comeu, tenta se locomover e gasta 2 de energia
-    if(!alimentou)
-    andou = andar(grid);
+    if (reproduzirHerbivoro(grid)) return;
+    if (alimentar(grid)) return;
+    andar(grid);
+
 } 
 
 Herbivoro::~Herbivoro(){}
