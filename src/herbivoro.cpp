@@ -69,32 +69,7 @@ bool Herbivoro::sortear_vizinho(Grid *grid, int tipo_procurado, int &i_escolhido
     return true;
 }
 
-// O herbivoro esta sempre no centro (1,1) e get_position() devolve a posicao REAL.
-bool Herbivoro::reproduzirHerbivoro(Grid *grid){
-    if (get_energia() < 60)
-        return false;
 
-    // procura uma casa vazia na vizinhanca para o filho nascer
-    for (int i = 0; i <= 2; i++) {
-        for (int j = 0; j <= 2; j++) {
-
-            if (grid->get_celula(i, j) == nullptr) {
-                int filho_x = get_position().get_x() + (i - 1);
-                int filho_y = get_position().get_y() + (j - 1);
-
-                // o controlador le isso e cria o filho no grid real
-                _quer_reproduzir = true;
-                _posi_filho = Posicao(filho_x, filho_y);
-
-                // perde metade da energia
-                set_energia(get_energia() / 2);
-                set_qtd_filhos(get_qtd_filhos() + 1);
-                return true;
-            }
-        }
-    }
-    return false;
-}
 bool Herbivoro::reproduzirHerbivoro(Grid *grid){
     if (get_energia() < 60)
         return false;
@@ -104,6 +79,7 @@ bool Herbivoro::reproduzirHerbivoro(Grid *grid){
         return false;
 
     _quer_reproduzir = true;
+    // O herbivoro esta sempre no centro (1,1) e get_position() devolve a posicao REAL.
     _posi_filho = Posicao(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
 
     set_energia(get_energia() / 2);
