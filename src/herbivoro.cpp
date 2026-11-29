@@ -6,8 +6,12 @@
 Herbivoro::Herbivoro(int x, int y) : Ser(x, y) {
     set_energia(40); 
 
-    _qtd_celulas_comidas = 0;
+   set_qtd_celulas_comidas(0);
 }
+
+void Herbivoro::set_qtd_celulas_comidas(int qtd){
+    this-> _qtd_celulas_comidas = qtd;
+} 
 
 int Herbivoro::get_qtd_celulas_comidas(){
     return _qtd_celulas_comidas;
@@ -18,7 +22,7 @@ int Herbivoro:: get_tipo() const{
 }
 
 // Procura na copia 3x3 todas as casas que servem e sorteia uma delas.
-// tipo = -1 procura casa vazia; qualquer outro valor procura uma celula daquele tipo.
+// tipo = 0 procura casa vazia; qualquer outro valor procura uma celula daquele tipo.
 // Devolve false se nenhuma casa serve.
 // Se achou, i_escolhido e j_escolhido recebem a posicao NA COPIA (0 a 2).
 
@@ -100,8 +104,7 @@ bool Herbivoro::reproduzirHerbivoro(Grid *grid){
         return false;
 
     _quer_reproduzir = true;
-    _posi_filho = Posicao(get_position().get_x() + (i - 1),
-                          get_position().get_y() + (j - 1));
+    _posi_filho = Posicao(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
 
     set_energia(get_energia() / 2);
     set_qtd_filhos(get_qtd_filhos() + 1);
