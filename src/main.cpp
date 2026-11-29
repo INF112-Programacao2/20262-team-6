@@ -14,6 +14,9 @@
 //possivelmente passar pelos argumentos da main
 const int TAM_CELULA=50;
 const float SEC_PER_CICLO = 0.5;
+//IO auxiliar para uma interface sem arquivos
+const std::string DEFAULT_LOAD = "in/config.txt";
+const std::string DEFAULT_SAVE = "out/save.txt";
 
 // funcao recursiva de tratamento de excecao
 std::unique_ptr<Gerenciador_load> recLoadInvalido()
@@ -96,8 +99,13 @@ int main(int argc, char* argv[])
     //tenta ler arquivos usando os argumnentos da main
     if(argc>=4)
     {
-        arq_save=argv[2];
-        arq_load=argv[3];
+        arq_save=argv[3];
+        arq_load=argv[2];
+    }
+    else if (gui) //gui sem argumentos
+    {
+        arq_load = (argc == 3) ? argv[2] : DEFAULT_LOAD;
+        arq_save = DEFAULT_SAVE;
     }
     else //se n existir pede ao user
     {   
@@ -177,7 +185,7 @@ int main(int argc, char* argv[])
     }
     else if(headless)
     {
-        if(argc==5)
+        if(argc>=5)
         {
             arq_stats=argv[4];
         }
