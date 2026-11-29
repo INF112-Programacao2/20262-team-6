@@ -96,8 +96,8 @@ int main(int argc, char* argv[])
     //tenta ler arquivos usando os argumnentos da main
     if(argc>=4)
     {
-        arq_save=argv[2];
-        arq_load=argv[3];
+        arq_save=argv[3];
+        arq_load=argv[2];
     }
     else //se n existir pede ao user
     {   
