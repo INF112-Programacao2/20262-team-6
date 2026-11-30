@@ -11,7 +11,6 @@ private:
     bool reproduzirHerbivoro(Grid *grid);
     bool alimentar(Grid *grid);
     bool andar(Grid *grid);
-    bool sortear_vizinho(Grid *grid, int tipo, int &i_escolhido, int &j_escolhido);
 
 public:
 
