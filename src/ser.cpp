@@ -14,6 +14,8 @@ Ser::Ser(int x, int y)
 Ser::~Ser(){
 }
 
+const int Ser::VAZIO = -1; 
+
 void  Ser::set_qtd_filhos(int qtd){
     this->_qtd_filhos = qtd;
 }
