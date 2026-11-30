@@ -181,7 +181,14 @@ int main(int argc, char* argv[])
     if(gui)
     {
         save->set_max_ciclos(load->get_max_ciclos()); //interface n faz esse tratamento
-        interface = std::make_unique<Interface>(controlador.get(), save.get(), load.get(), TAM_CELULA);
+        try{
+            interface = std::make_unique<Interface>(controlador.get(), save.get(), load.get(), TAM_CELULA);
+        }
+        catch(const std::runtime_error& e)
+        {
+            std::cerr << e.what() << '\n';
+            return 1; //falha de carregamento de font , impossivel tratar em runtime
+        }
     }
     else if(headless)
     {
@@ -203,7 +210,16 @@ int main(int argc, char* argv[])
     if(gui)
         interface->executar();
     else
-        interface_headless->executar();
-    
+    {
+        try
+        {
+            interface_headless->executar();
+        }
+        catch (const std::exception& e) //throws multiplos dos gerenciadores de arquivo, impossivel tratar individualmente
+        {
+            std::cerr << e.what() << '\n';
+            return 1;
+        }
+    }
     return 0;
 }
