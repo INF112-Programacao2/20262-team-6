@@ -102,7 +102,7 @@ Grid* Gerenciador_load::load()
             {
                 case ' ': //uso para parser sem white triming
                 case '*':
-                    novo_grid->set_celula(0,j,i);
+                    novo_grid->set_celula(-1,j,i);
                     break;
                 case 'P':
                     novo_grid->set_celula(1,j,i);
