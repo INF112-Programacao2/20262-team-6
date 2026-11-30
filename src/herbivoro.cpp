@@ -27,7 +27,7 @@ bool Herbivoro::reproduzirHerbivoro(Grid *grid){
         return false;
 
     int i, j;
-    if (!sortear_vizinho(grid, 0, i, j)) // procura casa vazia
+    if (!sortear_vizinho(grid, VAZIO, i, j)) // procura casa vazia
         return false;
 
     _quer_reproduzir = true;
@@ -55,7 +55,7 @@ bool Herbivoro::alimentar(Grid *grid){
 
 bool Herbivoro::andar(Grid *grid){
     int i, j;
-    if (!sortear_vizinho(grid, 0, i, j)) // procura casa vazia, "tipo" 0 
+    if (!sortear_vizinho(grid, VAZIO, i, j)) // procura casa vazia 
         return false;
 
     set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
