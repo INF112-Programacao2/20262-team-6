@@ -24,6 +24,7 @@ public:
     std::string get_file() const;
 
     int get_max_ciclos() const;
+    //joga uma excessao se o argumento for menor ou igual a 0
     void set_max_ciclos(int ciclos);
 
     virtual ~Gerenciador_de_arquivos();
