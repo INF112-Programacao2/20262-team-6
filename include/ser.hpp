@@ -28,6 +28,8 @@ public:
     bool reproduzir();
     Posicao get_posi_filho() const; // caso se reproduza
 
+    bool sortear_vizinho(Grid *grid, int tipo_procurado, int &i_escolhido, int &j_escolhido);
+
     ~Ser();
 };
 #endif
