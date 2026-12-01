@@ -2,3 +2,5 @@
 /out/*
 !/out/.gitkeep
 /simulacao
+/build/*
+!/build/.gitkeep
