@@ -100,8 +100,7 @@ Grid* Gerenciador_load::load()
         {
             switch((*this->_file_buffer[i])[j])
             {
-                case ' ':
-                    break;
+                case ' ': //uso para parser sem white triming
                 case '*':
                     novo_grid->set_celula(0,j,i);
                     break;

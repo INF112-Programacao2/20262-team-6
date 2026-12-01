@@ -1,5 +1,7 @@
 #include "ser.hpp"
 #include "celula.hpp"
+#include "grid.hpp"
+#include <random>
 
 
 Ser::Ser(int x, int y)
@@ -34,6 +36,89 @@ int Ser::get_energia(){
 }
 std::string Ser::get_regras(){
     return this->_regras;
+}
+
+int Ser::get_tipo() const
+{
+    return 0; //ser generico
+}
+
+bool Ser::sortear_vizinho(Grid *subgrid, int tipo_procurado, int &i_escolhido, int &j_escolhido)
+{
+    //guarda todas as casas que servem, para sortear só no fim
+    int opcoes_i[8], opcoes_j[8]; //no máximo 8 vizinhos
+    int qtd = 0;
+
+    for(int i = 0; i <= 2; i++)
+        for(int j = 0; j <= 2; j++)
+        {
+            //o centro do subgrid é o proprio ser
+            if(i == 1 && j == 1)
+                continue;
+
+            Celula *vizinha = subgrid->get_celula(i, j);
+            bool serve;
+            if(tipo_procurado == VAZIO)
+                //célula livre é nullptr no grid
+                serve = (vizinha == nullptr);
+            else
+                serve = (vizinha != nullptr && vizinha->get_tipo() == tipo_procurado);
+
+            if(serve)
+            {
+                opcoes_i[qtd] = i;
+                opcoes_j[qtd] = j;
+                qtd++;
+            }
+        }
+
+    if(qtd == 0)
+        return false;
+
+    int sorteado = rand() % qtd; // sorteia um numero entre 0 e qtd-1
+    i_escolhido = opcoes_i[sorteado];
+    j_escolhido = opcoes_j[sorteado];
+    return true;
+}
+
+bool Ser::sortear_posi_filho(Grid *subgrid)
+{
+    int i, j;
+    if(!sortear_vizinho(subgrid, VAZIO, i, j))
+        return false;
+
+    // a posicao real do filho é a posicao do ser mais o deslocamento dentro do subgrid
+    _posi_filho = Posicao(get_position().get_x() + (i - 1),
+                          get_position().get_y() + (j - 1));
+    _quer_reproduzir = true;
+    return true;
+}
+
+bool Ser::pode_reproduzir() const
+{
+    //energia minima padrao
+    return _energia >= 60;
+}
+
+void Ser::pagar_reproducao()
+{
+    //custo padrao
+    set_energia(get_energia() / 2);
+}
+
+bool Ser::tentar_reproduzir(Grid *subgrid)
+{
+    //falta energia
+    if(!pode_reproduzir())
+        return false;
+
+    //nao gasta energia nem conta filho
+    if(!sortear_posi_filho(subgrid))
+        return false;
+
+    pagar_reproducao();
+    set_qtd_filhos(get_qtd_filhos() + 1);
+    return true;
 }
 
 void Ser::atualizar(Grid *grid)

@@ -1,1 +1,4 @@
 .vscode/settings.json
+/out/*
+!/out/.gitkeep
+/simulacao
