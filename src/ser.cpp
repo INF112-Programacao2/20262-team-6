@@ -83,19 +83,6 @@ bool Ser::sortear_vizinho(Grid *subgrid, int tipo_procurado, int &i_escolhido, i
     return true;
 }
 
-bool Ser::sortear_posi_filho(Grid *subgrid)
-{
-    int i, j;
-    if(!sortear_vizinho(subgrid, VAZIO, i, j))
-        return false;
-
-    // a posicao real do filho é a posicao do ser mais o deslocamento dentro do subgrid
-    _posi_filho = Posicao(get_position().get_x() + (i - 1),
-                          get_position().get_y() + (j - 1));
-    _quer_reproduzir = true;
-    return true;
-}
-
 bool Ser::pode_reproduzir() const
 {
     //energia minima padrao
@@ -114,9 +101,14 @@ bool Ser::tentar_reproduzir(Grid *subgrid)
     if(!pode_reproduzir())
         return false;
 
-    //nao gasta energia nem conta filho
-    if(!sortear_posi_filho(subgrid))
+    int i, j;
+    if(!sortear_vizinho(subgrid, VAZIO, i, j))
         return false;
+
+    //a posicao real do filho é a posicao do ser mais o deslocamento dentro do subgrid
+    _posi_filho = Posicao(get_position().get_x() + (i - 1),
+                          get_position().get_y() + (j - 1));
+    _quer_reproduzir = true;
 
     pagar_reproducao();
     set_qtd_filhos(get_qtd_filhos() + 1);
