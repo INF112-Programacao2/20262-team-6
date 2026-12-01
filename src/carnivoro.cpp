@@ -71,14 +71,14 @@ void Carnivoro::atualizar(Grid *grid) {
         return; // Se a energia chegou a 0, ele morre
     }
 
-    bool alimentou = false;   
-    bool reproduziu = false;
-    bool andou = false;
-
+    //bool alimentou = false;   
+    //bool reproduziu = false;
+    //bool andou = false;//
+    //criar nova classe animal.hpp
     // a prioridade  é reproduzir, depois comer, e por ultimo andar 
     //ele executa apenas 1 ação por turno.
     //se não se reproduziu, tenta comer, e se comer ganha 20 de energia
-    // se n comeu, tenta se locomover e gasta 2 de energia   
+    // se n comeu, tenta se locomover e gasta 2 de energia  *// 
 
     if (reproduzirCarnivoro(grid)) 
         return;
