@@ -6,6 +6,11 @@ class Carnivoro : public Ser
 private:
     int _qtd_celulas_comidas;
     void set_qtd_celulas_comidas(int qtd);
+
+    bool reproduzirCarnivoro(Grid *grid);
+    bool alimentar (Grid *grid);
+    bool andar (Grid *grid);
+    
 public:
 
     Carnivoro(int x, int y);
