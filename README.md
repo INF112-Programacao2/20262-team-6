@@ -12,13 +12,11 @@ O projeto permite criar, carregar, editar e simular um ambiente composto por dif
 
 - [Sobre o Sistema](#sobre-o-sistema)
 - [Funcionalidades](#funcionalidades)
-- [Objetivo](#objetivo)
+- [Compilação](#compilação)
 - [Arquitetura](#arquitetura)
-- [Estrutura da Simulação](#estrutura-da-simulação)
-- [Arquivos de Entrada](#arquivos-de-entrada)
+- [Arquivos de entrada](#arquivos-de-entrada)
 - [Interface Gráfica](#interface-gráfica)
 - [Tecnologias](#tecnologias)
-- [Compilação](#compilação)
 - [Sobre o Grupo](#sobre-o-grupo)
 
 ## Sobre o Sistema
@@ -29,7 +27,7 @@ O ambiente irá conter um grid, em que os principais tipos de células serão:
 |---|---|
 | **Planta** | Cresce, envelhece e pode ser consumida por herbívoros. |
 | **Herbívoro** | Procura plantas para se alimentar, possui condições de fome e pode se reproduzir. |
-| **Predador** | Procura herbívoros para se alimentar, possui condições de fome e pode se reproduzir. |
+| **Carnívoro** | Procura herbívoros para se alimentar, possui condições de fome e pode se reproduzir. |
 | **Parede** | Funciona como um obstáculo estático e impede a ocupação daquela posição. |
 
 A simulação acontece em ciclos, nos quais as células atualizam seus estados de acordo com as regras definidas para o ecossistema.
@@ -39,7 +37,7 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
 - Carregamento de um ecossistema a partir de arquivo de texto.
 - Validação dos caracteres utilizados no arquivo.
 - Criação e edição manual do ambiente.
-- Inserção de plantas, herbívoros, predadores e paredes.
+- Inserção de plantas, herbívoros, carnívoros e paredes.
 - Execução da simulação por ciclos.
 - Avanço de um ou vários ciclos.
 - Pausar e retomar a simulação.
@@ -48,81 +46,123 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
 - Salvamento e carregamento do estado da simulação.
 - Execução de vários ciclos sem atualização da interface.
 
-## Objetivo
+## Compilação
 
-O projeto tem como objetivo aplicar, em um sistema de simulação, conceitos de:
+| **Requisito** | |
+|---|---|
+| **Compilador** | g++ com suporte a C++17 (testado com MinGW-w64 14.2.0) |
+| **Biblioteca** | SFML 3.1.0 |
+| **Build** | `make` — no Windows, `mingw32-make` |
 
-- Classes e objetos
-- Encapsulamento
-- Herança
-- Polimorfismo
-- Relacionamento entre classes
-- Gerenciamento de memória
-- Manipulação de arquivos
-- Organização e modularização de código
+### No Windows
+
+1. Instale a SFML 3.1.0
+
+* Baixe no site da SFML a versão **GCC MinGW 64-bit** compatível com o seu g++
+* Extraia em `C:/SFML/SFML-3.1.0`
+* Não é preciso copiar `.dll` nenhuma: o link é estático
+
+2. Instale o MinGW-w64 e coloque no PATH do sistema
+
+* Confira com o comando: `g++ --version`
+
+3. Navegue até a pasta do projeto pelo terminal
+
+* Use o comando: `mingw32-make run`
+* Se a sua SFML está em outro caminho: `mingw32-make SFML=D:/caminho/da/SFML run`
+
+### No Linux
+
+1. Instale a SFML 3
+
+* Confira a versão com: `pkg-config --modversion sfml-graphics`
+* Se aparecer **3.x**, pode seguir
+* Se aparecer **2.x** ou der erro, não serve: o `libsfml-dev` do Ubuntu 24.04
+  ainda é a 2.6. Compile a SFML 3 e exporte
+  `PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
+
+2. Navegue até a pasta do projeto pelo terminal
+
+* Use o comando: `make run`
+
+### Comandos disponíveis (no Windows, `mingw32-make`)
+
+| **Comando** | **O que faz** |
+|---|---|
+| `make` | compila e gera o executável em `build/` |
+| `make run` | abre a simulação com interface gráfica |
+| `make headless` | roda sem interface, gravando o save e as estatísticas |
+| `make clean` | apaga os arquivos gerados |
+
+### Rodar o executável direto
+
+    ./build/jogo <modo> <entrada> <save> <estatisticas>
+
+O modo é `gui`, `headless` ou `tui`. Exemplo:
+
+    ./build/jogo headless in/config.txt out/save.txt out/stats.txt
+
+No Windows o binário é `build/jogo.exe`.
 
 ## Arquitetura
-
-                  Celula
-                     │
-          ┌──────────┼──────────┐
-          │          │          │
-       Planta      Parede      Ser
-                                │
-                         ┌──────┴──────┐
-                         │             │
-                     Herbivoro     Carnivoro
-
-
-      Grid              ControladorSimulacao
-       ├── Celula       GerenciadorArquivos
-       └── Posicao      Interface
-
-| **Parte** | **Responsabilidade** |
-|---|---|---|
-| **Grid, Celula e derivadas** | Estado e regras da simulação |
-| **ControladorSimulacao** | Avançar ciclos, pausar e retomar | 
-| **Interface** | Janela, teclado, mouse e desenho | 
-
-
-
-##  Estrutura da simulação
-
-A cada ciclo, o estado do ecossistema é atualizado de acordo com as regras definidas para cada tipo de célula.
-
+(desatualizado)
+[Diagrama de classes completo](msc/Diagrama_1.drawio(1)(3)(1).pdf)
 
 ## Arquivos de entrada
 
-O ambiente pode ser definido através de um arquivo de texto contendo a representação do grid.
+O ambiente pode ser definido em um arquivo de texto. A primeira linha diz quantos ciclos a simulação vai rodar, depois vem uma linha em branco e, em seguida, o desenho do grid.
 
 Exemplo:
 
-..........<br>
-..H.......<br>
-....P.....<br>
-......#...<br>
-..P....C..<br>
-..........
+```
+C: 100
+
+#########
+#  H    #
+#   P   #
+#  P  C #
+#       #
+#########
+```
+
+| **Caractere** | **Célula** | **Tipo** |
+|---|---|---|
+| `*` | Ser genérico | 0 |
+| `P` | Planta | 1 |
+| `#` | Parede | 2 |
+| `C` | Carnívoro | 3 |
+| `H` | Herbívoro | 4 |
+| espaço | Célula vazia | |
 
 
 ## Interface Gráfica
 
-> **(Em planejamento)** 
-A classe "Interface" ainda não foi implementada no projeto.
+A interface gráfica é feita com a SFML e mostra a simulação acontecendo em tempo real.
 
-A cada quadro, a interface processa os eventos, avança os ciclos que estiverem pendentes e desenha o grid. 
+A cada quadro, a interface processa os eventos, avança os ciclos que estiverem pendentes e desenha o grid.
 
-| **Comando** | **Ação** |
+### Teclado
+
+| **Tecla** | **Ação** |
 |---|---|
 | **Espaço** | Pausa ou retoma a simulação |
 | **Seta para a direita** | Avança um ciclo enquanto a simulação está pausada |
-| **Clique do mouse** | Insere uma célula na posição clicada |
+| **1 a 4** | Escolhe o tipo de célula que o mouse desenha |
+
+### Mouse
+
+| **Botão** | **Ação** |
+|---|---|
+| **Esquerdo** | Desenha a célula selecionada; arrastando, desenha várias |
+| **Direito** | Apaga a célula que está sob o cursor |
+
+### Cores
 
 | **Célula** | **Cor** |
 |---|---|
 | **Planta** | Verde |
 | **Herbívoro** | Amarelo |
-| **Predador** | Vermelho |
+| **Carnívoro** | Vermelho |
 | **Parede** | Cinza |
 
 ## Tecnologias
@@ -131,10 +171,6 @@ A cada quadro, a interface processa os eventos, avança os ciclos que estiverem 
 | **Linguagem** | C++17 |
 | **Interface Gráfica** | Biblioteca SFML 3.1.0 |
 | **Manipulação de Arquivos** | Biblioteca fstream |
-
-## Compilação
-
-O projeto ainda não compila.
 
 ## Sobre o Grupo
 | **Nome** | **Matrícula** |
