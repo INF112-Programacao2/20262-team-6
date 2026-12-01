@@ -4,12 +4,65 @@
 // Construtor: posicao e energia incial
 Carnivoro::Carnivoro(int x, int y) : Ser(x, y) {
     set_energia(40); // Começa com energia abaixo de 60 para não reproduzir logo no inicio
+
+    set_qtd_celulas_comidas(0);
+}
+
+void Carnivoro::set_qtd_celulas_comidas(int qtd){
+    this-> _qtd_celulas_comidas = qtd;
+} 
+
+int Carnivoro::get_qtd_celulas_comidas(){
+    return _qtd_celulas_comidas;
 }
 
 
 int Carnivoro::get_tipo() const {
     return 3; 
 } // Define o tipo do Carnívoro (Carnivoro=3)
+
+bool Carnivoro::reproduzirCarnivoro(Grid *grid){
+    if (get_energia() < 60)
+        return false;
+
+    int i, j;
+    if (!sortear_vizinho(grid, VAZIO, i, j)) // procura casa vazia
+        return false;
+
+    _quer_reproduzir = true;
+    // O carnivoro esta sempre no centro (1,1) e get_position() devolve a posicao REAL.
+    _posi_filho = Posicao(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
+
+    set_energia(get_energia() / 2);
+    set_qtd_filhos(get_qtd_filhos() + 1);
+    return true;
+}
+
+bool Carnivoro::alimentar(Grid *grid){
+    int i, j;
+    if (!sortear_vizinho(grid, 1, i, j)) // procura planta, tipo 1
+        return false;
+
+    set_energia(get_energia() + 20);
+    _qtd_celulas_comidas++;
+
+    // o controlador ve que a posicao mudou, apaga a planta e move o herbivoro
+    set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
+
+    return true;
+}
+
+bool Carnivoro::andar(Grid *grid){
+    int i, j;
+    if (!sortear_vizinho(grid, VAZIO, i, j)) // procura casa vazia 
+        return false;
+
+    set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
+
+    set_energia(get_energia() - 2);
+    return true;
+}
+
 
 void Carnivoro::atualizar(Grid *grid) {
     Ser::atualizar(grid); // Atualização (idade +=1 e energia-=1)
@@ -18,86 +71,21 @@ void Carnivoro::atualizar(Grid *grid) {
         return; // Se a energia chegou a 0, ele morre
     }
 
-    int atual_x = get_position().get_x();
-    int atual_y = get_position().get_y();
-    bool comeu = false;
+    bool alimentou = false;   
+    bool reproduziu = false;
+    bool andou = false;
 
-    // Tenta comer um herbivoro
-    for (int i = -1; i <= 1 && !comeu; i++) {
-        for (int j = -1; j <= 1 && !comeu; j++) {
-            if (i == 0 && j == 0) continue; // Ignora a própria posição
+    // a prioridade  é reproduzir, depois comer, e por ultimo andar 
+    //ele executa apenas 1 ação por turno.
+    //se não se reproduziu, tenta comer, e se comer ganha 20 de energia
+    // se n comeu, tenta se locomover e gasta 2 de energia   
 
-            int vizinho_x = atual_x + i;
-            int vizinho_y = atual_y + j;
+    if (reproduzirCarnivoro(grid)) 
+        return;
 
-            // Verifica as posições válidas
-            if (vizinho_x >= 0 && vizinho_x < grid->get_largura() && 
-                vizinho_y >= 0 && vizinho_y < grid->get_altura()) {
-                
-                Celula* celula_vizinha = grid->get_celula(vizinho_x, vizinho_y);
-                
-                // Se não está vazio e eh um herbivoro (tipo 4)
-                if (celula_vizinha != nullptr && celula_vizinha->get_tipo() == 4) {
-                    set_energia(get_energia() + 20);  // Come o herbívoro ganha 20 de energia
-                    
-                    grid->set_celula(0, vizinho_x, vizinho_y); 
-                    set_position(vizinho_x, vizinho_y);
-                    comeu = true; // Come o herbívoro libertando a célula e move o carnívoro para lá
-                }
-            }
-        }
-    }
+    if (alimentar(grid)) 
+        return;
 
-    // Se nao comeu tenta andar
-    if (!comeu) {
-        for (int i = -1; i <= 1 && !comeu; i++) {
-            for (int j = -1; j <= 1 && !comeu; j++) {
-                if (i == 0 && j == 0) continue;
-
-                int vizinho_x = atual_x + i;
-                int vizinho_y = atual_y + j;
-
-                if (vizinho_x >= 0 && vizinho_x < grid->get_largura() && 
-                    vizinho_y >= 0 && vizinho_y < grid->get_altura()) {
-                    
-                   
-                    if (grid->get_celula(vizinho_x, vizinho_y) == nullptr) {
-                        set_position(vizinho_x, vizinho_y);
-                        set_energia(get_energia() - 1); // Andar gasta energia
-                        comeu = true;
-                    }
-                }
-            }
-        }
-    }
-
-    // Reproducao
-    if (get_energia() >= 60) {
-        bool encontrou_lugar = false;
-        for (int i = -1; i <= 1 && !encontrou_lugar; i++) {
-            for (int j = -1; j <= 1 && !encontrou_lugar; j++) {
-                if (i == 0 && j == 0) continue;
-
-                // Usa a nova posição (se ele tenha andado ou comido)
-                int vizinho_x = get_position().get_x() + i; 
-                int vizinho_y = get_position().get_y() + j;
-
-                if (vizinho_x >= 0 && vizinho_x < grid->get_largura() && 
-                    vizinho_y >= 0 && vizinho_y < grid->get_altura()) {
-                    
-                    // Se achar um espaço vazio para o filho nascer
-                    if (grid->get_celula(vizinho_x, vizinho_y) == nullptr) {
-                        _quer_reproduzir = true;
-                        _posi_filho = Posicao(vizinho_x, vizinho_y);
-                        
-                        // Perde metade da energia
-                        set_energia(get_energia()/2);
-                        
-                        encontrou_lugar = true;
-                    }
-                }
-            }
-        }
-    }
+    andar(grid);
 }
 Carnivoro::~Carnivoro() {} //Destrutor
