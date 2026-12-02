@@ -40,7 +40,7 @@ bool Carnivoro::reproduzirCarnivoro(Grid *grid){
 
 bool Carnivoro::alimentar(Grid *grid){
     int i, j;
-    if (!sortear_vizinho(grid, 4, i, j)) // procura planta, tipo 1
+    if (!sortear_vizinho(grid, 4, i, j)) // procura herbivoro, tipo 4
         return false;
 
     set_energia(get_energia() + 20);
