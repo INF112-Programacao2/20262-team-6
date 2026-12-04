@@ -1,6 +1,6 @@
 #include "carnivoro.hpp"
 
-Carnivoro::Carnivoro(int x, int y) : Ser(x, y) {}
+Carnivoro::Carnivoro(int x, int y) : Animal(x, y) {}
 
 int Carnivoro::get_tipo() const {
     return 3; 

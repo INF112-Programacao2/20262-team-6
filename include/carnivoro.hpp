@@ -10,7 +10,7 @@ public:
 
     Carnivoro(int x, int y);
 
-    int get_tipo() const overrride;
+    int get_tipo() const override;
 
     ~Carnivoro();
 };
