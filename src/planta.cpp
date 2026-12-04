@@ -4,7 +4,7 @@
 #include "grid.hpp"
 #include <iostream> 
 
-int GASTO_REPRODUCAO_PLANTA = 2; //energia gasta para reproduzir a planta
+int GASTO_REPRODUCAO_PLANTA = 4; //energia gasta para reproduzir a planta
 
 Planta::Planta(int x, int y):
     Ser(x, y){_energia = 2;};
