@@ -20,7 +20,10 @@ bool Animal::alimentar(Grid *grid){
     if (!sortear_vizinho(grid, get_tipo_alimento(), i, j)) // procura o alimento
         return false;
 
-    set_energia(get_energia() + 20);
+    if (get_tipo_alimento() == 1)  
+        set_energia(get_energia() + 10); //energia que o herbivoro ganha ao alimentar
+    else                            
+        set_energia(get_energia() + 20);//energia que o carnivoro ganha ao alimentar
     set_qtd_celulas_comidas(get_qtd_celulas_comidas() + 1);
 
     // o controlador ve que a posicao mudou, apaga o alimento e move o animal
@@ -34,7 +37,7 @@ bool Animal::andar(Grid *grid){
         return false;
 
     set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
-    set_energia(get_energia() - 2);
+    set_energia(get_energia() - 1);
     return true;
 }
 
