@@ -27,16 +27,16 @@ void Ser::set_energia(int qtd){
     this->_energia = qtd;
 }
 
-int  Ser::get_qtd_filhos(){
+int  Ser::get_qtd_filhos() const{
     return this->_qtd_filhos;
 }
-int Ser::get_idade(){
+int Ser::get_idade() const{
     return this->_idade;
 }
-int Ser::get_energia(){
+int Ser::get_energia() const{
     return this->_energia;
 }
-std::string Ser::get_regras(){
+std::string Ser::get_regras() const{
     return this->_regras;
 }
 
