@@ -73,7 +73,9 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
 
 ### No Linux
 
-1. Instale a SFML 3
+1. Instale o pkg-config
+
+2. Instale a SFML 3
 
 * Confira a versão com: `pkg-config --modversion sfml-graphics`
 * Se aparecer **3.x**, pode seguir
@@ -81,7 +83,7 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
   ainda é a 2.6. Compile a SFML 3 e exporte
   `PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
 
-2. Navegue até a pasta do projeto pelo terminal
+3. Navegue até a pasta do projeto pelo terminal
 
 * Use o comando: `make run`
 
@@ -90,9 +92,19 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
 | **Comando** | **O que faz** |
 |---|---|
 | `make` | compila e gera o executável em `build/` |
+| `make clean` | apaga os arquivos gerados |
+
+| **Modo de operação** | **O que faz** |
+|---|---|
 | `make run` | abre a simulação com interface gráfica |
 | `make headless` | roda sem interface, gravando o save e as estatísticas |
-| `make clean` | apaga os arquivos gerados |
+| `make tui` | roda com uma interface de terminal estilo ASCII gravando o save e as estatísticas |
+
+| **Argumentos** | **O que faz** |
+|---|---|
+| `make <modo> LOAD=<path>/<file>.txt` | carrega um arquivo com o mapa inicial |
+| `make <modo> SAVE=<path>/<file>.txt` | define um arquivo de save personalizado |
+| `make <modo(headless e tui)> STATS=<path>/<file>.txt` | define um arquivo de estatísticas personalizado para os modos de operação headless |
 
 ### Rodar o executável direto
 

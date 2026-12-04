@@ -44,10 +44,13 @@ run: $(JOGO)
 headless: $(JOGO)
 	./$(JOGO) headless $(LOAD) $(SAVE) $(STATS)
 
+tui:  $(JOGO)
+	./$(JOGO) tui $(LOAD) $(SAVE) $(STATS)
+
 clean:
 	rm -f $(BUILD)/*.o $(BUILD)/*.d $(BUILD)/jogo $(BUILD)/jogo.exe
 
 
 -include $(BUILD)/*.d
 
-.PHONY: all run headless clean
+.PHONY: all run headless tui clean
