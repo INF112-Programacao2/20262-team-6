@@ -73,9 +73,9 @@ void Herbivoro::atualizar(Grid *grid) {
         return; 
     }
     
-    bool alimentou = false;   
-    bool reproduziu = false;
-    bool andou = false;
+    //bool alimentou = false;   
+    //bool reproduziu = false;
+    //bool andou = false;
 
     // a prioridade  é reproduzir, depois comer, e por ultimo andar 
     //ele executa apenas 1 ação por turno.

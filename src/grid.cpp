@@ -66,7 +66,7 @@ void Grid::set_celula(int tipo, int x, int y)
     _grid[x][y] = new_celula;
 }
 
-Celula* Grid::get_celula(int x, int y)
+Celula* Grid::get_celula(int x, int y) const
 {
     //retorna a celula na posicao (x,y)
     return _grid[x][y];
@@ -108,7 +108,7 @@ Grid *Grid::get_grid(Posicao &posicao, int visao)
     //LEMBRAR DE DESALOCAR APOS O USO!! (atualizar_posicao ja realiza a desalocacao)
 }
 
-int Grid::get_seres_vivos()
+int Grid::get_seres_vivos() const
 {
     //percorre o grid e conta o numero de celulas vivas
     int count = 0;
@@ -157,15 +157,18 @@ Grid::~Grid() {
     delete[] _grid;
 };
 
-int Grid::get_largura(){
+int Grid::get_largura() const
+{
     return _largura;
 };
 
-int Grid::get_altura(){
+int Grid::get_altura() const
+{
     return _altura;
 };
 
-int Grid::get_ciclos(){
+int Grid::get_ciclos() const
+{
     return _ciclos;
 };
 

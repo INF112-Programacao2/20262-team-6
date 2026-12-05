@@ -86,7 +86,7 @@ bool Ser::sortear_vizinho(Grid *subgrid, int tipo_procurado, int &i_escolhido, i
 bool Ser::pode_reproduzir() const
 {
     //energia minima padrao
-    return _energia >= 60;
+    return _energia >= 80;
 }
 
 void Ser::pagar_reproducao()
