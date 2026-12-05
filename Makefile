@@ -29,6 +29,16 @@ SRCS = $(wildcard src/*.cpp)
 OBJS = $(patsubst src/%.cpp, $(BUILD)/%.o, $(SRCS))
 JOGO = $(BUILD)/jogo$(EXE)
 
+# sistema de debuging para usar o valgrind
+DEBUG = 0
+VALGRIND =
+ifeq ($(DEBUG),1)
+    CXXFLAGS += -g
+    ifneq ($(OS),Windows_NT)
+        VALGRIND = valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes
+    endif
+endif
+
 # arquivos usados pelos alvos que executam o jogo
 LOAD = in/config.txt
 SAVE = out/save.txt
@@ -47,13 +57,13 @@ $(BUILD):
 	$(CRIAR_PASTA)
 
 run: $(JOGO)
-	$(EXECUTAR) gui $(LOAD) $(SAVE)
+	$(VALGRIND) $(EXECUTAR) gui $(LOAD) $(SAVE)
 
 headless: $(JOGO)
-	$(EXECUTAR) headless $(LOAD) $(SAVE) $(STATS)
+	$(VALGRIND) $(EXECUTAR) headless $(LOAD) $(SAVE) $(STATS)
 
-tui:  $(JOGO)
-	./$(JOGO) tui $(LOAD) $(SAVE) $(STATS)
+tui: $(JOGO)
+	$(VALGRIND) $(EXECUTAR) tui $(LOAD) $(SAVE) $(STATS)
 
 clean:
 	$(APAGAR)
