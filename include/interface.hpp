@@ -3,11 +3,12 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include "grid.hpp"
+#include "interfaceIF.hpp"
 #include "controlador_simulacao.hpp"
 #include "gerenciador_save.hpp"
 #include "gerenciador_load.hpp"
 
-class Interface{
+class Interface : public InterfaceIF {
 private:
     //a interface nao e dona do controlador nem dos gerenciadores, entao nao deleta essas classes
     ControladorSimulacao *_controlador;
@@ -54,7 +55,7 @@ public:
     Interface(ControladorSimulacao *controlador, Gerenciador_save *gerenciador_save,
               Gerenciador_load *gerenciador_load, int tam_celula);
     //abre a janela e so retorna quando ela for fechada
-    void executar();
+    void executar() override;
 };
 
 #endif
