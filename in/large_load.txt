@@ -1,0 +1,49 @@
+C: 500
+*                                                                                                                               PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+*                                                                                                                                 PPPPPPPPPPPPPPPPPPPP PPPPPPPPPP     HH      PPPPPPPPPPP HPPPPPPPPPPPPPPP
+*                                                                                                                                      PPPPPPPPPP    CC   PP        HHHH     H     PPP H   HCC  PPPPPPPPPPPP
+*                                                                                                                                  P PPPPPPPPPPPPPP   C  PPPPPPPP    HH    PPPPPPPPPPPPPPPPP    PPPPPPPPPPP
+*                                                                                                                            PPPPPP PPPPPPPPPPPPP PPPPPPPPP   PPPPPPPPPP   PPPPPPPPPPPPPPPPPPP    PPPPPPPP
+*                                                                                                                                   P PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP   H   PPPPPPPPPPPPPPP       PPPP
+*                                                                                                                                       PPPPPPPPPPPPPPPPPPPPPPPP PPP                PPPPPP        HH    P
+*                                                                                                                                        PPPPPPPPPPPPPPP        P        PP        P
+*                                                                                                                                                 PPPPP                   CC
+*                                                                                     HHHHH                                                                                CCCC
+*                                                                                HHHHHHHHHHHH                                                                                                 
+*                       PPPPPPH                                                  HHHHHHHHHH
+*                     PPPPPPPPPPPPP                                                 HHH
+*                   PPPPPPPPPPP              CCCC
+*		   PPPPPPPPPHHHHHHH        CCCC   HHHH 		                                   HH
+*                     PPPP
+*                      PPP
+*                 PPPPPPPPPP
+*              PPPPPPPPP                                                                                                          PPPPPPP
+*           PPPPPPPPPPPP                                                                                                          PPPPP                                                  
+*        PPPPPPPPPPPP                                                                                                          PPPPPPPPPPPPP                                 
+*   PPPPPPPPPPPPPPPPPPPPPPPPPPP                                                                                                   PPPPPPPP 
+*        PPPPPPPPPPPPPPPPPPPPPPC                                                                                                     PPP
+*       PPPPPPPPP
+*    PPPP
+*   PPP
+*PPPPH
+*
+*C
+*
+*
+*
+*
+################################################################        #####################################################################        #######################################################
+*                                                                       
+*                                                  		       
+*                                                                                                PP P
+*                                                                                             PPPPPPP   HH                                                                         PCPPP
+*                                                                                                PPPPP   C                                                                       PPPPPPPPHH
+*                                                                                                   PPPPPPP                                                                        CPPPH
+*
+*H                              
+*PPP
+*PPPPPH
+*PPPPPPPP
+*PPPPPCCPPP							       
+*PPPPPPPPPPPP
+*PPPPPPPPPPPPP
