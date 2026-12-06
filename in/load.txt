@@ -1,0 +1,13 @@
+C: 250
+PPPPPPPCCC              HHHHHHPPP              HHHHHHHHHHHC    PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHP
+HH
+* 
+*HHHHHHHHHHHHHHHHHHHHHHHH                PPPPPPPP         CCCCCC
+*
+HHHHHH                                                                             HHHHHHHHHHC
+*PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+*HHHHHHHH                                           CCCCCCCC
+*      PPPPPPPP                             PPPPPPPPP
+*HHHHH                                                                           HHHHHHHHHHHH
+*PPPPPPHHH              PPPPPPH                                                  HHHHHHHHHH
+*CC         PPPPPPPPPPPPP                     PPPPPPPPPPPPPPPPPPPPHHHHHHH        CCCCCCCCCHHHH
