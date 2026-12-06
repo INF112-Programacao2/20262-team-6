@@ -14,6 +14,9 @@
 //possivelmente passar pelos argumentos da main
 const int TAM_CELULA=50;
 const float SEC_PER_CICLO = 0.5;
+//IO auxiliar para uma interface sem arquivos
+const std::string DEFAULT_LOAD = "in/config.txt";
+const std::string DEFAULT_SAVE = "out/save.txt";
 
 // funcao recursiva de tratamento de excecao
 std::unique_ptr<Gerenciador_load> recLoadInvalido()
@@ -96,8 +99,13 @@ int main(int argc, char* argv[])
     //tenta ler arquivos usando os argumnentos da main
     if(argc>=4)
     {
-        arq_save=argv[2];
-        arq_load=argv[3];
+        arq_save=argv[3];
+        arq_load=argv[2];
+    }
+    else if (gui) //gui sem argumentos
+    {
+        arq_load = (argc == 3) ? argv[2] : DEFAULT_LOAD;
+        arq_save = DEFAULT_SAVE;
     }
     else //se n existir pede ao user
     {   
@@ -173,11 +181,18 @@ int main(int argc, char* argv[])
     if(gui)
     {
         save->set_max_ciclos(load->get_max_ciclos()); //interface n faz esse tratamento
-        interface = std::make_unique<Interface>(controlador.get(), save.get(), load.get(), TAM_CELULA);
+        try{
+            interface = std::make_unique<Interface>(controlador.get(), save.get(), load.get(), TAM_CELULA);
+        }
+        catch(const std::runtime_error& e)
+        {
+            std::cerr << e.what() << '\n';
+            return 1; //falha de carregamento de font , impossivel tratar em runtime
+        }
     }
     else if(headless)
     {
-        if(argc==5)
+        if(argc>=5)
         {
             arq_stats=argv[4];
         }
@@ -195,7 +210,16 @@ int main(int argc, char* argv[])
     if(gui)
         interface->executar();
     else
-        interface_headless->executar();
-    
+    {
+        try
+        {
+            interface_headless->executar();
+        }
+        catch (const std::exception& e) //throws multiplos dos gerenciadores de arquivo, impossivel tratar individualmente
+        {
+            std::cerr << e.what() << '\n';
+            return 1;
+        }
+    }
     return 0;
 }

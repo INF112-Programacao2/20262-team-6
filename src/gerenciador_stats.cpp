@@ -90,7 +90,6 @@ void Gerenciador_stats::end_stats(int escala_populacional,int escala_temporal)
     
     stats_log << "GRAFICO POPULACAO x TEMPO\n";
     stats_log << "legenda:\n";
-    stats_log << "* : ser\n";
     stats_log << "P : planta\n";
     stats_log << "H : herbivoro\n";
     stats_log << "C : carnivoro\n";
