@@ -1,95 +1,14 @@
 #include "herbivoro.hpp"
-#include "ser.hpp"
-#include "grid.hpp"
-#include <cstdlib> 
 
-Herbivoro::Herbivoro(int x, int y) : Ser(x, y) {
-    set_energia(40); 
+Herbivoro::Herbivoro(int x, int y) : Animal(x, y) {}
 
-   set_qtd_celulas_comidas(0);
-}
+int Herbivoro::get_tipo() const {
+    return 4; 
+} // Define o tipo do herbivoro
 
-void Herbivoro::set_qtd_celulas_comidas(int qtd){
-    this-> _qtd_celulas_comidas = qtd;
-} 
-
-int Herbivoro::get_qtd_celulas_comidas(){
-    return _qtd_celulas_comidas;
-}
-
-int Herbivoro:: get_tipo() const{
-    return 4; //tipo do herbivoro = 4
-}
+int Herbivoro::get_tipo_alimento() const {
+    return 1; 
+} //alimento do herbivoro(planta = 1)
 
 
-bool Herbivoro::reproduzirHerbivoro(Grid *grid){
-    if (get_energia() < 60)
-        return false;
-
-    int i, j;
-    if (!sortear_vizinho(grid, 0, i, j)) // procura casa vazia
-        return false;
-
-    _quer_reproduzir = true;
-    // O herbivoro esta sempre no centro (1,1) e get_position() devolve a posicao REAL.
-    _posi_filho = Posicao(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
-
-    set_energia(get_energia() / 2);
-    set_qtd_filhos(get_qtd_filhos() + 1);
-    return true;
-}
-
-bool Herbivoro::alimentar(Grid *grid){
-    int i, j;
-    if (!sortear_vizinho(grid, 1, i, j)) // procura planta, tipo 1
-        return false;
-
-    set_energia(get_energia() + 20);
-    _qtd_celulas_comidas++;
-
-    // o controlador ve que a posicao mudou, apaga a planta e move o herbivoro
-    set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
-
-    return true;
-}
-
-bool Herbivoro::andar(Grid *grid){
-    int i, j;
-    if (!sortear_vizinho(grid, 0, i, j)) // procura casa vazia, "tipo" 0 
-        return false;
-
-    set_position(get_position().get_x() + (i - 1), get_position().get_y() + (j - 1));
-
-    set_energia(get_energia() - 2);
-    return true;
-}
-
-void Herbivoro::atualizar(Grid *grid) {
-    
-    //Atualiza a idade e a energia
-    Ser::atualizar(grid);
-
-    if (get_energia() <= 0) {  ///Se a energia chegar a 0, ele morre
-        return; 
-    }
-    
-    bool alimentou = false;   
-    bool reproduziu = false;
-    bool andou = false;
-
-    // a prioridade  é reproduzir, depois comer, e por ultimo andar 
-    //ele executa apenas 1 ação por turno.
-    //se não se reproduziu, tenta comer, e se comer ganha 20 de energia
-    // se n comeu, tenta se locomover e gasta 2 de energia   
-
-    if (reproduzirHerbivoro(grid)) 
-        return;
-
-    if (alimentar(grid)) 
-        return;
-
-    andar(grid);
-
-} 
-
-Herbivoro::~Herbivoro(){}
+Herbivoro::~Herbivoro() {} //Destrutor
