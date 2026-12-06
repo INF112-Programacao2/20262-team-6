@@ -194,3 +194,17 @@ A cada quadro, a interface processa os eventos, avança os ciclos que estiverem 
 | Thiago Luis de Arruda Rodrigues | 124678 |
 
 
+Tarefas:
+
+Os Arquivos .hpp foram criados em conjunto por todos os integrantes do grupo em reuniões online;
+
+Hyara: 
+Classe Herbívoro (herbivoro.hpp / herbivoro.cpp): implementação da classe Herbivoro. A primeira versão continha o comportamento do herbívoro a cada ciclo (que estavam todos dentro do metodo atualizar): envelhecer, perder energia, morrer quando a energia acaba e reproduzir, alimentar, andar (seguindo essa ordem de prioridade) com uma única ação por turno. 
+Refiz a classe várias vezes conforme o projeto mudava e resolvi os problemas de lógica presentes na primeira versão:
+adaptei ao modelo de vizinhança 3x3 que o controlador entrega;
+separei o comportamento nos métodos reproduzir, alimentar e andar;
+na versão final, simplificou a classe para herdar de Animal, já que o comportamento de Herbívoro e carnívoro seguem a mesma lógica e possuem os mesmos métodos.
+Método sortear_vizinho: criei a função que olha a vizinhança 3x3, junta todas as posições que servem (vazias ou de um tipo de célula) e sorteia uma delas. Assim o ser não tem a tendendica de ir sempre para a mesma direção como acontecia dentro do for simples que eu tinha criado inicialmente. Depois coloquei método na a superclasse Ser, para todos os seres usarem. Ele é usado na reprodução (Ser e Planta) e na alimentação e no movimento (Animal).
+Alimentar, andar e reproduzir: escrevi esses comportamentos primeiro no Herbívoro. Eles serviram de base para a reprodução genérica em Ser e para os métodos alimentar e andar da classe Animal, que herbívoros e carnívoros compartilham.
+Classe Parede: implementei parede.cpp (construtor, get_tipo = 2 e um atualizar que não faz nada, porque a parede não se move, ela se mantém estática durante a simulação).
+Diagrama de classes: diagrama inicial do projeto (PDF do draw.io) e o diagrama UML atualizado da versão final.
