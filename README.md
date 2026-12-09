@@ -229,3 +229,14 @@ Hierarquia de gerenciamento de arquivos(gerenciador_de_arquivos/_io/_load/_save)
 modo headless (interface_headless): implementei ambos estados de operacao em lote, a interface de terminal e o modo de simulacao silenciosa (sem output visual)
 
 main: implementei a leitura dos argumentos colocados pelo makefile e instanciação dos devidos objetos para o modo escolhido pelo user, junto ao tratamento de qualquer excessao nao tratada internamente pelas classes
+
+Rayssa:
+
+Criei a estrutura inicial do repositório e parte considerável do README.
+Classe ser (ser.-pp): implementei a superclasse dos demais seres, representando o tipo genérico. A reprodução acontece de forma polimórfica: o método tentar_reproduzir segue os mesmos passos para todas as espécies. As classes derivadas podem sobrescrever pode_reproduzir e pagar_reproducao, mudando a forma como a reproduçäo nelas. Optei por colocar a constante "VAZIO" para evitar confusões entre o tipo genérico do ser (0) e o vazio, representado por -1.
+Interface gráfica (interface.-pp):
+implementei a interface com a SFML, que herda de InterfaceIF. Ela desenha o grid em tempo real, permite desenhar células com o mouse, e alternar o que é desenhado pelas teclas 1 a 4. Também é possível pausar e despausar com o espaço. A interface tem opções clicáveis de pausa, save, avanço (passo) e load.
+Makefile:
+fiz o protótipo e, posteriormente, que funcionasse no Windows e no Linux.
+ControladorSimulacao (controlador_simulacao.hpp):
+escrevi o .hpp da classe (pausar, retomar, avançar e velocidade), que a interface gráfica usa.
