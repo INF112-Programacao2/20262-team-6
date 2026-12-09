@@ -1,6 +1,6 @@
 # Sistema de Simulação de Ecossistema/Jogo da Vida Multi-Espécies
 
-Sistema de simulação de um ecossistema baseado no modelo de **Autômato Celular**, e desenvolvido em C++ para a disciplina de **Programação Orientada a Objetos (POO)**.
+Sistema de simulação de um ecossistema baseado no modelo de **Autômato Celular**, e desenvolvido em C++ para a disciplina de **Programação II (inf112)**.
 
 O código foi inspirado no **Jogo da Vida de John Conway** (*John Conway's Game of Life*), no entanto, serão abordados diferentes seres vivos e como eles interagem entre si num ambiente determinístico.
 
@@ -219,3 +219,9 @@ atingir energia suficiente, sorteia uma posição vazia na vizinhança para se r
 Classe ControladorSimulacao (controlador_simulacao.hpp / controlador_simulacao.cpp): implementei a classe responsável por coordenar a simulação no Grid. Ela atualiza as 
 células, aplica seus movimentos, remove seres que morreram e cria os filhos quando há reprodução. Também permite avançar um ou vários ciclos, pausar e retomar a simulação, 
 além de configurar o tempo de duração de cada ciclo.
+
+Thiago:
+classe celula (celula.cpp): implementei os metodos genericos da superclasse celula, diretamente herdados pelo ser e parede, como o construtor com iniciacao de posicao cartesiana, junto com o set e get para essa informacao.
+Hierarquia de gerenciamento de arquivos(gerenciador_de_arquivos/_io/_load/_save): implementei o sistema usado para a leitura e escrita (polimorfica entre stats e save), incluindo sistemas como buffers de texto e de estatisticas dinamicamente alocados, tratamento para entradas incompativeis com o parser e sua legenda pré definida, além do setup do ecossistema explicitado pelo arquivo no sistema geral.
+modo headless (interface_headless): implementei ambos estados de operacao em lote, a interface de terminal e o modo de simulacao silenciosa (sem output visual)
+main: implementei a leitura dos argumentos colocados pelo makefile e instanciação dos devidos objetos para o modo escolhido pelo user, junto ao tratamento de qualquer excessao nao tratada internamente pelas classes
