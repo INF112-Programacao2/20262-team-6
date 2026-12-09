@@ -222,6 +222,9 @@ além de configurar o tempo de duração de cada ciclo.
 
 Thiago:
 classe celula (celula.cpp): implementei os metodos genericos da superclasse celula, diretamente herdados pelo ser e parede, como o construtor com iniciacao de posicao cartesiana, junto com o set e get para essa informacao.
+
 Hierarquia de gerenciamento de arquivos(gerenciador_de_arquivos/_io/_load/_save): implementei o sistema usado para a leitura e escrita (polimorfica entre stats e save), incluindo sistemas como buffers de texto e de estatisticas dinamicamente alocados, tratamento para entradas incompativeis com o parser e sua legenda pré definida, além do setup do ecossistema explicitado pelo arquivo no sistema geral.
+
 modo headless (interface_headless): implementei ambos estados de operacao em lote, a interface de terminal e o modo de simulacao silenciosa (sem output visual)
+
 main: implementei a leitura dos argumentos colocados pelo makefile e instanciação dos devidos objetos para o modo escolhido pelo user, junto ao tratamento de qualquer excessao nao tratada internamente pelas classes
