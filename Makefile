@@ -5,10 +5,18 @@ ifeq ($(OS),Windows_NT)
                -lsfml-graphics-s -lsfml-window-s -lsfml-system-s \
                -lharfbuzz -lfreetype -lopengl32 -lwinmm -lgdi32
     EXE = .exe
+    # no Windows nao existe rm nem mkdir -p, entao usa os comandos do cmd
+    SHELL = cmd.exe
+    APAGAR = del /Q /F build\*.o build\*.d build\jogo.exe 2>nul
+    CRIAR_PASTA = if not exist build mkdir build
+    EXECUTAR = build\jogo.exe
 else
     SFML_INC = $(shell pkg-config --cflags sfml-graphics)
     SFML_LIB = $(shell pkg-config --libs sfml-graphics sfml-window sfml-system)
     EXE =
+    APAGAR = rm -f build/*.o build/*.d build/jogo
+    CRIAR_PASTA = mkdir -p build
+    EXECUTAR = ./build/jogo
 endif
 
 CXX = g++
@@ -46,19 +54,19 @@ $(BUILD)/%.o: src/%.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(BUILD):
-	mkdir -p $(BUILD)
+	$(CRIAR_PASTA)
 
 run: $(JOGO)
-	$(VALGRIND) ./$(JOGO) gui $(LOAD) $(SAVE)
+	$(VALGRIND) $(EXECUTAR) gui $(LOAD) $(SAVE)
 
 headless: $(JOGO)
-	$(VALGRIND) ./$(JOGO) headless $(LOAD) $(SAVE) $(STATS)
+	$(VALGRIND) $(EXECUTAR) headless $(LOAD) $(SAVE) $(STATS)
 
-tui:  $(JOGO)
-	$(VALGRIND) ./$(JOGO) tui $(LOAD) $(SAVE) $(STATS)
+tui: $(JOGO)
+	$(VALGRIND) $(EXECUTAR) tui $(LOAD) $(SAVE) $(STATS)
 
 clean:
-	rm -f $(BUILD)/*.o $(BUILD)/*.d $(BUILD)/jogo $(BUILD)/jogo.exe
+	$(APAGAR)
 
 
 -include $(BUILD)/*.d

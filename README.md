@@ -194,3 +194,28 @@ A cada quadro, a interface processa os eventos, avança os ciclos que estiverem 
 | Thiago Luis de Arruda Rodrigues | 124678 |
 
 
+Tarefas:
+
+Os Arquivos .hpp foram criados em conjunto por todos os integrantes do grupo em reuniões online;
+
+Hyara: 
+Classe Herbívoro (herbivoro.hpp / herbivoro.cpp): implementação da classe Herbivoro. A primeira versão continha o comportamento do herbívoro a cada ciclo (que estavam todos dentro do metodo atualizar): envelhecer, perder energia, morrer quando a energia acaba e reproduzir, alimentar, andar (seguindo essa ordem de prioridade) com uma única ação por turno. 
+Refiz a classe várias vezes conforme o projeto mudava e resolvi os problemas de lógica presentes na primeira versão:
+adaptei ao modelo de vizinhança 3x3 que o controlador entrega;
+separei o comportamento nos métodos reproduzir, alimentar e andar;
+na versão final, simplificou a classe para herdar de Animal, já que o comportamento de Herbívoro e carnívoro seguem a mesma lógica e possuem os mesmos métodos.
+Método sortear_vizinho: criei a função que olha a vizinhança 3x3, junta todas as posições que servem (vazias ou de um tipo de célula) e sorteia uma delas. Assim o ser não tem a tendendica de ir sempre para a mesma direção como acontecia dentro do for simples que eu tinha criado inicialmente. Depois coloquei método na a superclasse Ser, para todos os seres usarem. Ele é usado na reprodução (Ser e Planta) e na alimentação e no movimento (Animal).
+Alimentar, andar e reproduzir: escrevi esses comportamentos primeiro no Herbívoro. Eles serviram de base para a reprodução genérica em Ser e para os métodos alimentar e andar da classe Animal, que herbívoros e carnívoros compartilham.
+Classe Parede: implementei parede.cpp (construtor, get_tipo = 2 e um atualizar que não faz nada, porque a parede não se move, ela se mantém estática durante a simulação).
+Diagrama de classes: diagrama inicial do projeto (PDF do draw.io) e o diagrama UML atualizado da versão final.
+
+Dylan:
+Classe Grid (grid.hpp / grid.cpp): implementei a estrutura que representa o ambiente como uma matriz de ponteiros para células. A classe permite inserir e consultar células, 
+verificar se uma posição está dentro dos limites, mover células e obter um subgrid de vizinhança, criando uma cópia das redondezas do alvo. Nas posições fora dos 
+limites do ambiente, o subgrid gerado pelo metodo considera paredes, impedindo que sejam tratadas como espaços vazios. Também mantém a contagem de ciclos e calcula a 
+quantidade de seres vivos. 
+Classe Planta (planta.hpp / planta.cpp): implementei a classe Planta, derivada de Ser. A cada ciclo, a planta envelhece e recupera energia. Ao 
+atingir energia suficiente, sorteia uma posição vazia na vizinhança para se reproduzir e gasta energia nesse processo.
+Classe ControladorSimulacao (controlador_simulacao.hpp / controlador_simulacao.cpp): implementei a classe responsável por coordenar a simulação no Grid. Ela atualiza as 
+células, aplica seus movimentos, remove seres que morreram e cria os filhos quando há reprodução. Também permite avançar um ou vários ciclos, pausar e retomar a simulação, 
+além de configurar o tempo de duração de cada ciclo.

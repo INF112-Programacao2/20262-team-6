@@ -25,10 +25,10 @@ protected:
 public:
     Ser(int x, int y);
 
-    int get_qtd_filhos();
-    int get_idade();
-    int get_energia();
-    std::string get_regras();
+    int get_qtd_filhos() const;
+    int get_idade() const;
+    int get_energia() const;
+    std::string get_regras() const;
     //ser generico e o tipo 0; as derivadas sobrescrevem com o proprio tipo
     virtual int get_tipo() const override;
     virtual void atualizar(Grid *grid);
