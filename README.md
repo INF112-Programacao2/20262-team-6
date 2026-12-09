@@ -105,6 +105,7 @@ A simulação acontece em ciclos, nos quais as células atualizam seus estados d
 | `make <modo> LOAD=<path>/<file>.txt` | carrega um arquivo com o mapa inicial |
 | `make <modo> SAVE=<path>/<file>.txt` | define um arquivo de save personalizado |
 | `make <modo(headless e tui)> STATS=<path>/<file>.txt` | define um arquivo de estatísticas personalizado para os modos de operação headless |
+| `make <modo> DEBUG=1` | compila e roda o aplicativo com o valgrind (linux) |
 
 ### Rodar o executável direto
 
@@ -139,7 +140,7 @@ C: 100
 
 | **Caractere** | **Célula** | **Tipo** |
 |---|---|---|
-| `*` | Ser genérico | 0 |
+| `*` | Ser genérico (usado para evitar whitespace trimming) | 0 |
 | `P` | Planta | 1 |
 | `#` | Parede | 2 |
 | `C` | Carnívoro | 3 |
