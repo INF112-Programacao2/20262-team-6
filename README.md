@@ -244,3 +244,9 @@ fiz o protótipo e, posteriormente, que funcionasse no Windows e no Linux.
 
 ControladorSimulacao (controlador_simulacao.hpp):
 escrevi o .hpp da classe (pausar, retomar, avançar e velocidade), que a interface gráfica usa.
+
+Alice:
+
+Classe Carnívoro (carnivoro.hpp / carnivoro.cpp): implementei a classe Carnivoro, derivada de Animal, definindo o identificador do tipo da célula como 3 e o tipo de alimento procurado como 4 (herbívoros). Também colaborei com a Hyara na estruturação inicial dos comportamentos compartilhados entre herbívoros e carnívoros.
+
+Classe Animal (animal.hpp / animal.cpp): implementei a superclasse abstrata Animal posteriormente, reunindo os atributos e métodos comuns a herbívoros e carnívoros para evitar repetição de código. Nela implementei o controle de energia inicial (40) e da quantidade de células comidas, além do método atualizar seguindo a ordem de prioridade de uma única ação por turno (reproduzir, alimentar e andar) após o gasto basal de energia e verificação de morte. Também centralizei os métodos alimentar — que busca o alimento na vizinhança 3x3 e atualiza a posição e a energia ganha (+10 para plantas e +20 para herbívoros) — e andar, que sorteia uma casa vazia ao redor e desconta 1 de energia ao mover o animal.
